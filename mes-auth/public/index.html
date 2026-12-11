@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MES 2027 · Auth test</title><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">MES 2027 · DEVELOPMENT</p><h1>One account.<br>Two ways to sign in.</h1><p>Email and password, or your Google account.</p></header>
+  <aside id="health" role="status">Checking backend…</aside>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="signed-in" hidden>
+    <h2>You are signed in</h2><pre id="user"></pre>
+    <p id="profile-note"></p><button id="logout">Log out</button>
+    <form id="link-form"><h3>Connect your Google account</h3><p>For an existing email/password account. Choose Google with the same email.</p><label>Current MES password<input name="currentPassword" type="password" autocomplete="current-password" required></label><button>Verify password and link Google</button></form>
+  </section>
+  <section id="signed-out">
+    <a class="google" href="/auth/google">Continue with Google</a>
+    <div class="grid">
+    <form id="login-form"><h2>Sign in</h2>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button>
+    </form>
+    <form id="register-form"><h2>Create an account</h2>
+      <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email<input name="personalEmail" type="email" autocomplete="email" required></label>
+      <label>Password (12+ characters)<input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+      <label>Participant category<select name="userType"><option value="MIT">MIT</option><option value="NON_MIT">NON_MIT</option></select></label>
+      <label>Phone (digits, optional + prefix)<input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Registration number (MIT only)<input name="regNumber" maxlength="50"></label>
+      <button>Create account</button>
+    </form>
+    <div>
+    <form id="forgot-form"><h2>Forgot password?</h2><label>Email<input name="email" type="email" required></label><button>Email me a reset link</button></form>
+    <form id="reset-form" hidden><h3>Set a new password</h3>
+      <p>This form opens from your one-time email reset link.</p>
+      <input name="token" type="hidden">
+      <label>New password<input name="newPassword" type="password" minlength="12" autocomplete="new-password" required></label><button>Reset password</button>
+    </form>
+    </div>
+    </div>
+  </section>
+  <footer>Authentication test only. Profile completion, roles, tickets and payments are separate team features.</footer>
+</main>
+</body></html>
